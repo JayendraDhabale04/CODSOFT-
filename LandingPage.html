@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayendra Dhabale | Java & React Developer</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg: #050505;
+            --card-bg: #111111;
+            --accent: #38bdf8;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --border: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -1px; }
+        nav a { text-decoration: none; color: var(--text-dim); margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin-bottom: 1.5rem; }
+        .hero p { color: var(--text-dim); max-width: 600px; font-size: 1.1rem; margin-bottom: 2rem; }
+        .btn { 
+            background: var(--accent); color: var(--bg); padding: 0.8rem 2rem; 
+            border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+
+        /* --- BENTO GRID SECTION --- */
+        section { padding: 100px 10%; }
+        h2 { font-size: 2rem; margin-bottom: 3rem; text-align: left; }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: 0.4s;
+        }
+
+        .card:hover { border-color: var(--accent); }
+
+        /* Card Variations */
+        .span-2 { grid-column: span 2; }
+        .span-4 { grid-column: span 4; }
+
+        .skill-tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #1e293b;
+            color: var(--accent);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin: 5px;
+        }
+
+        /* --- CONTACT --- */
+        .contact-box {
+            text-align: center;
+            background: linear-gradient(to bottom right, #111, #000);
+            border: 1px solid var(--border);
+            padding: 4rem;
+            border-radius: 32px;
+        }
+
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">JAYENDRA.</div>
+        <nav>
+            <a href="#projects">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="reveal">Java Logic. <br><span style="color:var(--accent)">React Interface.</span></h1>
+        <p class="reveal">I'm Jayendra Dhabale, a Full-Stack Developer based in Nagpur. I build high-performance applications with clean, scalable code.</p>
+        <a href="#projects" class="btn reveal">Explore Projects</a>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="bento-grid">
+            <div class="card span-2 reveal">
+                <span class="skill-tag">React.js</span>
+                <h3 style="margin-top:1rem">Weather App</h3>
+                <p style="color:var(--text-dim); font-size:0.9rem; margin-top:10px;">Real-time weather tracking with OpenWeatherMap API integration and dynamic UI states.</p>
+            </div>
+            <div class="card span-2 reveal">
+                <span class="skill-tag">JavaScript</span>
+                <h3 style="margin-top:1rem">Logic Calculator</h3>
+                <p style="color:var(--text-dim); font-size:0.9rem; margin-top:10px;">A mathematical engine focusing on clean DOM manipulation and operation handling.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Expertise</h2>
+        <div class="bento-grid">
+            <div class="card span-4 reveal">
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <span class="skill-tag">Java (OOP)</span>
+                    <span class="skill-tag">React JS</span>
+                    <span class="skill-tag">JavaScript ES6+</span>
+                    <span class="skill-tag">CSS Grid/Flexbox</span>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">RESTful APIs</span>
+                    <span class="skill-tag">Spring Boot</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="contact-box">
+            <h2>Let's build something together.</h2>
+            <p style="color:var(--text-dim); margin-bottom: 20px;">Nagpur, Maharashtra | 8668532882</p>
+            <a href="mailto:jayendradhabale04@gmail.com" style="color:var(--accent); text-decoration:none; font-size:1.5rem; font-weight:bold;">jayendradhabale04@gmail.com</a>
+        </div>
+    </section>
+
+    <script>
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+    </script>
+
+</body>
+</html>
+
